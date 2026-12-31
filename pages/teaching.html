@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bing Jiang — Academic Homepage</title>
+  <title>Bingyu Jiang — Academic Homepage</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
@@ -14,10 +14,10 @@
       --border:    #d4cfc5;
       --ink:       #1a1714;
       --ink-2:     #5c5650;
-      --ink-3:     #9b9590;
+      --ink-3:     #66615c;
       --accent:    #2b5c8e;
       --accent-lt: #dce8f3;
-      --gold:      #c6922a;
+      --gold:      #765414;
       --red:       #c0392b;
       --serif:     'Lora', Georgia, serif;
       --sans:      'DM Sans', sans-serif;
@@ -62,7 +62,8 @@
       transition: color .2s;
     }
     .nav-links a:hover, .nav-links a.active { color: var(--accent); text-decoration: none; }
-    .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+    .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; padding: 0; background: transparent; }
+    .hamburger:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     .hamburger span { width: 22px; height: 2px; background: var(--ink); border-radius: 2px; transition: .3s; }
 
     /* ─── LAYOUT ──────────────────────────────────────────────── */
@@ -443,9 +444,9 @@
 
 <nav>
   <span class="nav-brand">Bingyu Jiang</span>
-  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
-    <span></span><span></span><span></span>
-  </div>
+  <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false" onclick="toggleMenu()">
+    <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+  </button>
       <ul class="nav-links" id="navLinks">
     <li><a href="../index.html">Home</a></li>
     <li><a href="research.html">Research</a></li>
@@ -458,17 +459,17 @@
 
 <div class="container">
   <section id="teaching" class="fade-in">
-    <p class="section-label">Courses</p>
-    <h2 class="section-title">Teaching</h2>
+    <p class="section-label">Learning resources</p>
+    <h2 class="section-title">Teaching Materials</h2>
  
     <!-- ── FEATURED COURSE ── -->
     <div class="featured-course">
       <div class="featured-body">
-        <div class="featured-eyebrow">Featured Course · 2026 · French Exchange Programme</div>
+        <div class="featured-eyebrow">Course Materials · 2026</div>
         <div class="featured-title-zh">汉字中的中国文化</div>
         <div class="featured-title-fr">La Culture Chinoise à travers les Caractères</div>
         <p class="featured-desc">
-          Starting from oracle bone inscriptions, this trilingual course traces how Chinese characters evolved from concrete scenes to abstract symbols — and how they encode Chinese civilization. Each of 12 lessons opens with 2–3 oracle bone characters, and closes with a <em>Sino-French Cultural Mirror</em> for French-speaking students.
+          Starting from oracle bone inscriptions, this trilingual syllabus traces how Chinese characters evolved from concrete scenes to abstract symbols — and how they encode Chinese civilization. Each of 12 lessons opens with 2–3 oracle bone characters, and closes with a <em>Sino-French Cultural Mirror</em> for French-speaking students.
         </p>
         <div class="featured-tags">
           <span class="featured-tag">甲骨文</span>
@@ -530,51 +531,30 @@
           </div>
           <div class="panel-lesson-row">
             <div class="panel-lesson-dot"></div>
-            <a href="../asserts/slides/chinese-culture/index.html" class="panel-lesson-link">VI–XII · More coming…</a>
+            <a href="../asserts/slides/chinese-culture/index.html" class="panel-lesson-link">VI–XII · Course outline</a>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- ── OTHER COURSES ── -->
-    <div class="teaching-list">
-
-      <!-- <div class="course-item">
-        <span class="course-code">Chinese 101</span>
-        <div class="course-info">
-          <h3>Introduction to Chinese</h3>
-          <p>Upcoming/Placeholder teaching experience detailing course responsibilities, lecture topics, and student interactions.</p>
-        </div>
-        <span class="course-role">Lecturer<br><small>TBA</small></span>
-      </div> -->
-
-      <!-- <div class="course-item">
-        <span class="course-code">CS 580</span>
-        <div class="course-info">
-          <h3>Advanced Natural Language Processing</h3>
-          <p>Upcoming/Placeholder graduate seminar focusing on practical ML/NLP architectures and deployment.</p>
-        </div>
-        <span class="course-role">Guest Lecturer<br><small>TBA</small></span>
-      </div> -->
-
-    </div>
   </section>
 </div>
 
 <footer>
-  <p>© 2026 Bingyu Jiang · Last updated March 2026</p>
+  <p>© 2026 Bingyu Jiang · Last updated December 2026</p>
   <p style="margin-top:6px">
-    <a href="mailto:0241242210@uni.lu">Email</a> ·
+    <a href="mailto:bingyu.jiang9185@gmail.com">Email</a> ·
     <a href="https://github.com/bingyulab/" target="_blank">GitHub</a> ·
     <a href="https://scholar.google.com/citations?user=FH7ZGCcAAAAJ" target="_blank">Google Scholar</a> ·
-    <a href="https://www.linkedin.com/in/bingyu-jiang-7376b5301/" target="_blank">LinkedIn</a>
+    <a href="https://www.linkedin.com/in/bingyu-jiang-phd-7376b5301/" target="_blank">LinkedIn</a>
   </p>
 </footer>
 
 <script>
   // ── Mobile menu ──────────────────────────────────────────────
   function toggleMenu() {
-    document.getElementById('navLinks').classList.toggle('open');
+    const expanded = document.getElementById('navLinks').classList.toggle('open');
+    document.getElementById('hamburger').setAttribute('aria-expanded', String(expanded));
   }
 
   // ── Active nav highlight ─────────────────────────────────────

@@ -14,10 +14,10 @@
       --border:    #d4cfc5;
       --ink:       #1a1714;
       --ink-2:     #5c5650;
-      --ink-3:     #9b9590;
+      --ink-3:     #66615c;
       --accent:    #2b5c8e;
       --accent-lt: #dce8f3;
-      --gold:      #c6922a;
+      --gold:      #765414;
       --red:       #c0392b;
       --serif:     'Lora', Georgia, serif;
       --sans:      'DM Sans', sans-serif;
@@ -62,7 +62,8 @@
       transition: color .2s;
     }
     .nav-links a:hover, .nav-links a.active { color: var(--accent); text-decoration: none; }
-    .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+    .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; padding: 0; background: transparent; }
+    .hamburger:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     .hamburger span { width: 22px; height: 2px; background: var(--ink); border-radius: 2px; transition: .3s; }
 
     /* ─── LAYOUT ──────────────────────────────────────────────── */
@@ -268,9 +269,9 @@
 
 <nav>
   <span class="nav-brand">Bingyu Jiang</span>
-  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
-    <span></span><span></span><span></span>
-  </div>
+  <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false" onclick="toggleMenu()">
+    <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+  </button>
       <ul class="nav-links" id="navLinks">
     <li><a href="../index.html">Home</a></li>
     <li><a href="research.html">Research</a></li>
@@ -284,7 +285,9 @@
 <div class="container">
   <section id="research" class="fade-in">
     <p class="section-label">What I work on</p>
-    <h2 class="section-title">Research Interests</h2>
+    <h2 class="section-title">Current Research</h2>
+    <p style="color: var(--ink-2); margin-bottom: 24px;">I am a Doctoral Researcher at the University of Luxembourg. My research focuses on mathematical modeling and complex systems. My current work is part of <a href="https://researchportal.list.lu/projects/detail/forfus-rt15">FORFUS RT1.5: Tree-soil exchange model</a>.</p>
+    <h3 style="margin-bottom: 12px;">Research background and broader interests</h3>
     <div class="research-grid">
       <div class="research-card">
         <div class="research-icon">📊</div>
@@ -328,19 +331,20 @@
 </div>
 
 <footer>
-  <p>© 2026 Bingyu Jiang · Last updated March 2026</p>
+  <p>© 2026 Bingyu Jiang · Last updated December 2026</p>
   <p style="margin-top:6px">
-    <a href="mailto:0241242210@uni.lu">Email</a> ·
+    <a href="mailto:bingyu.jiang9185@gmail.com">Email</a> ·
     <a href="https://github.com/bingyulab/" target="_blank">GitHub</a> ·
     <a href="https://scholar.google.com/citations?user=FH7ZGCcAAAAJ" target="_blank">Google Scholar</a> ·
-    <a href="https://www.linkedin.com/in/bingyu-jiang-7376b5301/" target="_blank">LinkedIn</a>
+    <a href="https://www.linkedin.com/in/bingyu-jiang-phd-7376b5301/" target="_blank">LinkedIn</a>
   </p>
 </footer>
 
 <script>
   // ── Mobile menu ──────────────────────────────────────────────
   function toggleMenu() {
-    document.getElementById('navLinks').classList.toggle('open');
+    const expanded = document.getElementById('navLinks').classList.toggle('open');
+    document.getElementById('hamburger').setAttribute('aria-expanded', String(expanded));
   }
 
   // ── Active nav highlight ─────────────────────────────────────
